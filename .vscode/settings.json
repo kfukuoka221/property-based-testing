@@ -1,0 +1,14 @@
+{
+  "editor.renderWhitespace": "all",
+  "explorer.compactFolders": false,
+  "dotnet.defaultSolution": "PropertyBasedTesting.slnx",
+  "dotnet.formatting.organizeImportsOnFormat": true,
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "[csharp]": {
+    "editor.tabSize": 4,
+    "editor.formatOnSave": true
+  }
+}
