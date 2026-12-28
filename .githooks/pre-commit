@@ -1,0 +1,15 @@
+#!/bin/sh
+# ステージされた C# ファイルが整形済みかを検査する（ファイルは書き換えない）
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.cs')
+[ -z "$files" ] && exit 0
+
+# 検査されるのは作業フォルダーの内容なので、ステージ内容とずれていたら中止する
+if ! git diff --quiet -- $files; then
+    echo "pre-commit: ステージしていない変更があるファイルがあります。git add か git stash をしてください。" >&2
+    exit 1
+fi
+
+if ! dotnet format PropertyBasedTesting.slnx --verify-no-changes --include $files; then
+    echo "pre-commit: 整形が必要です。dotnet format を実行し、git add してから再度コミットしてください。" >&2
+    exit 1
+fi
