@@ -14,4 +14,16 @@ public class ThinkingTest
     [Property]
     public bool 最後の数を選ぶ(int[] xs, int x)
         => x == xs.Append(x).Last();
+
+    // 不変条件「ソート済みリストの各数字は、後続の数字以下である」を考えた
+    [Property]
+    public bool ソート済みリストは整列したペアを持つ(int[] xs)
+    {
+        static bool IsOrdered(int[] ys) => ys switch
+        {
+            [var y, var z, .. var zs] => y <= z && IsOrdered([z, .. zs]),
+            _ => true
+        };
+        return IsOrdered(xs.Order().ToArray());
+    }
 }
