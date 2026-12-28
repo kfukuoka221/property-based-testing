@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pbt/Pbt.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Pbt.Tests/Pbt.Tests.csproj" />
   </Folder>
