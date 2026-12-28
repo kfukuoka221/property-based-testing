@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# 未使用の using を警告にする
+dotnet_diagnostic.IDE0005.severity = warning
