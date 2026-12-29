@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FsCheck;
 using FsCheck.Xunit;
 
@@ -48,4 +49,16 @@ public class ThinkingTest
     }
 
     #endregion
+
+    // 対称プロパティ
+    // 本ではis_binaryでencodeが行われていることを保証しているがC#は型で保証されるのでしていない
+    [Property]
+    public bool 対称的なエンコードとデコード(string s)
+    {
+        static byte[] Encode<T>(T value)
+            => JsonSerializer.SerializeToUtf8Bytes(value);
+        static string Decode(byte[] bytes)
+            => JsonSerializer.Deserialize<string>(bytes);
+        return s == Decode(Encode(s));
+    }
 }
