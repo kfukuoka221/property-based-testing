@@ -58,7 +58,7 @@ public class ThinkingTest
         static byte[] Encode<T>(T value)
             => JsonSerializer.SerializeToUtf8Bytes(value);
         static string Decode(byte[] bytes)
-            => JsonSerializer.Deserialize<string>(bytes);
+            => JsonSerializer.Deserialize<string>(bytes)!;
         return s == Decode(Encode(s));
     }
 }
