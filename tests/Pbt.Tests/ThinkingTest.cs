@@ -6,16 +6,19 @@ namespace Pbt.Tests;
 
 public class ThinkingTest
 {
+    // モデリング
     // 正しいと信用できる代替の実装（ここでは、`xs.Get.Max()`）をプロパティとして使う
     [Property]
     public bool 最大の要素を見つける(NonEmptyArray<int> xs)
         => Thinking.Biggest(xs.Get) == xs.Get.Max();
 
+    // 従来の事例テストの汎用化
     // NOTE: Last関数が最後の値を取得することをテストしている
     [Property]
     public bool 最後の数を選ぶ(int[] xs, int x)
         => x == xs.Append(x).Last();
 
+    // プログラムの不変値を見つける
     #region 複数の不変条件をテストしてOrderの性質を保証する
 
     // 不変条件「ソート済みリストの各数字は、後続の数字以下である」を考えた
@@ -50,7 +53,7 @@ public class ThinkingTest
 
     #endregion
 
-    // 対称プロパティ
+    // 対称的な性質を利用する
     // 本ではis_binaryでencodeが行われていることを保証しているがC#は型で保証されるのでしていない
     [Property]
     public bool 対称的なエンコードとデコード(string s)
